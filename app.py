@@ -61,7 +61,7 @@ st.markdown("""
         margin-bottom: 0.85rem;
     }
     .hero-title {
-        font-size: 2.7rem;
+        font-size: clamp(1.85rem, 3.2vw, 2.7rem);
         font-weight: 800;
         letter-spacing: -0.025em;
         line-height: 1.1;
@@ -192,6 +192,12 @@ st.markdown("""
         background: rgba(6, 9, 18, 0.94);
         border-right: 1px solid rgba(148, 163, 184, 0.14);
     }
+    section[data-testid="stSidebar"] [data-testid="stSidebarContent"] {
+        padding-top: 1.2rem;
+    }
+    section[data-testid="stSidebar"] hr {
+        margin: 0.7rem 0;
+    }
 
     /* Tabs */
     .stTabs [data-baseweb="tab-list"] {
@@ -263,14 +269,12 @@ def render_agent_cards(placeholders, statuses):
             cls, badge_cls, badge_txt = "", "state-idle", "Standby"
 
         ph.markdown(
-            f"""
-            <div class="agent-card {cls}">
-                <div style="font-size:1.7rem;">{icon}</div>
-                <div class="agent-name">{name}</div>
-                <div class="agent-role">{role}</div>
-                <div class="agent-state {badge_cls}">{badge_txt}</div>
-            </div>
-            """,
+            f'<div class="agent-card {cls}">'
+            f'<div style="font-size:1.7rem;">{icon}</div>'
+            f'<div class="agent-name">{name}</div>'
+            f'<div class="agent-role">{role}</div>'
+            f'<div class="agent-state {badge_cls}">{badge_txt}</div>'
+            f'</div>',
             unsafe_allow_html=True,
         )
 
@@ -289,18 +293,18 @@ def render_score_gauge(score_val: float, score_label: str) -> str:
     r = 46
     circ = 2 * 3.14159 * r
     offset = circ * (1 - pct / 100)
-    return f"""
-    <div class="gauge-box">
-        <svg width="120" height="120" viewBox="0 0 120 120">
-            <circle cx="60" cy="60" r="{r}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="10"/>
-            <circle cx="60" cy="60" r="{r}" fill="none" stroke="{color}" stroke-width="10"
-                stroke-linecap="round" stroke-dasharray="{circ:.1f}" stroke-dashoffset="{offset:.1f}"
-                transform="rotate(-90 60 60)"/>
-            <text x="60" y="66" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">{score_label}</text>
-        </svg>
-        <div class="gauge-label">Critic Quality Score</div>
-    </div>
-    """
+    return (
+        f'<div class="gauge-box">'
+        f'<svg width="120" height="120" viewBox="0 0 120 120">'
+        f'<circle cx="60" cy="60" r="{r}" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="10"/>'
+        f'<circle cx="60" cy="60" r="{r}" fill="none" stroke="{color}" stroke-width="10" '
+        f'stroke-linecap="round" stroke-dasharray="{circ:.1f}" stroke-dashoffset="{offset:.1f}" '
+        f'transform="rotate(-90 60 60)"/>'
+        f'<text x="60" y="66" text-anchor="middle" fill="#ffffff" font-size="22" font-weight="800">{score_label}</text>'
+        f'</svg>'
+        f'<div class="gauge-label">Critic Quality Score</div>'
+        f'</div>'
+    )
 
 
 # ── Session State ─────────────────────────────────────────────
@@ -329,31 +333,31 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("### 🧩 Pipeline Flow")
-    st.markdown("""
-    1. **Search Agent** → Finds top web sources  
-    2. **Reader Agent** → Scrapes clean article text  
-    3. **Writer Chain** → Synthesizes structured report  
-    4. **Critic Chain** → Reviews & scores output  
-    """)
+    st.markdown(
+        "1. **Search Agent** → Finds top web sources\n"
+        "2. **Reader Agent** → Scrapes clean article text\n"
+        "3. **Writer Chain** → Synthesizes structured report\n"
+        "4. **Critic Chain** → Reviews & scores output"
+    )
 
     st.markdown("---")
+    st.caption("LangChain • OpenAI GPT-4o-mini • Tavily")
     st.caption("Built by **Jayant Sharma** • [GitHub Repo](https://github.com/jayantsharma18/Langchain-Multi-agent-research-system)")
 
 # ── Hero Banner ───────────────────────────────────────────────
 hero_svg_inline = " ".join(HERO_SVG.split())
 
-st.markdown(f"""
-<div class="hero-wrapper">
-<div class="hero-left">
-<div class="hero-badge">⚡ Autonomous Multi-Agent System</div>
-<h1 class="hero-title">NeuroResearch AI</h1>
-<p class="hero-subtitle">Enter any topic and watch four specialized AI agents collaborate live — searching the web, scraping deep articles, drafting a polished report, and critiquing their own work.</p>
-</div>
-<div class="hero-right">
-{hero_svg_inline}
-</div>
-</div>
-""", unsafe_allow_html=True)
+st.markdown(
+    f'<div class="hero-wrapper">'
+    f'<div class="hero-left">'
+    f'<div class="hero-badge">⚡ Autonomous Multi-Agent System</div>'
+    f'<h1 class="hero-title">NeuroResearch AI</h1>'
+    f'<p class="hero-subtitle">Enter any topic and watch four specialized AI agents collaborate live — searching the web, scraping deep articles, drafting a polished report, and critiquing their own work.</p>'
+    f'</div>'
+    f'<div class="hero-right">{hero_svg_inline}</div>'
+    f'</div>',
+    unsafe_allow_html=True,
+)
 
 # ── Live Agent Pipeline Row ───────────────────────────────────
 cols = st.columns(4)
