@@ -2,7 +2,8 @@
 
 NeuroResearch AI is an open-source, multi-agent research assistant. Enter a topic in the Streamlit app and it searches the web, extracts content from a relevant page, drafts a structured report, and asks a critic model to review the result.
 
-<img width="1468" height="833" alt="Screenshot 2026-12-28 at 18 57 36" src="https://github.com/user-attachments/assets/c45cb3b6-afda-45b6-a252-c83f31bb9395" />
+<img width="1438" height="831" alt="Screenshot 2026-12-28 at 19 32 42" src="https://github.com/user-attachments/assets/7b439874-eb3f-41cc-8c83-56314311188d" />
+
 🚀 **[Live Demo](https://neuro-research-ai.onrender.com/)** | 📄 **[Sample Report](examples/sample_report.md)**
 
 ## Features
