@@ -337,19 +337,21 @@ with st.sidebar:
     """)
 
     st.markdown("---")
-    st.caption("Built with **LangChain** • **OpenAI GPT-4o-mini** • **Tavily**")
+    st.caption("Built by **Jayant Sharma** • [GitHub Repo](https://github.com/jayantsharma18/Langchain-Multi-agent-research-system)")
 
 # ── Hero Banner ───────────────────────────────────────────────
+hero_svg_inline = " ".join(HERO_SVG.split())
+
 st.markdown(f"""
 <div class="hero-wrapper">
-    <div class="hero-left">
-        <div class="hero-badge">⚡ Autonomous Multi-Agent System</div>
-        <h1 class="hero-title">NeuroResearch AI</h1>
-        <p class="hero-subtitle">Enter any topic and watch four specialized AI agents collaborate live — searching the web, scraping deep articles, drafting a polished report, and critiquing their own work.</p>
-    </div>
-    <div class="hero-right">
-        {HERO_SVG}
-    </div>
+<div class="hero-left">
+<div class="hero-badge">⚡ Autonomous Multi-Agent System</div>
+<h1 class="hero-title">NeuroResearch AI</h1>
+<p class="hero-subtitle">Enter any topic and watch four specialized AI agents collaborate live — searching the web, scraping deep articles, drafting a polished report, and critiquing their own work.</p>
+</div>
+<div class="hero-right">
+{hero_svg_inline}
+</div>
 </div>
 """, unsafe_allow_html=True)
 
