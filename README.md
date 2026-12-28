@@ -85,51 +85,51 @@ python main.py
 
 `main.py` currently runs the sample topic defined in that file.
 
-## Architecture Workflow
 
-The app runs a sequential research workflow. `app.py` coordinates the steps and shows each agent's status:
+## Architecture
+
+The diagram follows a research request from the Streamlit UI through orchestration, agents, tools, and results. The agents run sequentially.
 
 ```text
-+-----------------------------------------------------------+
-| Research topic                                            |
-+-----------------------------------------------------------+
-                            |
-                            v
-+-----------------------------------------------------------+
-| Search agent                                              |
-| Uses Tavily; returns titles, URLs, and snippets           |
-+-----------------------------------------------------------+
-                            |
-                            v
-+-----------------------------------------------------------+
-| Reader agent                                              |
-| Selects a relevant URL                                    |
-| Extracts page content with web parsers                    |
-| Uses Trafilatura, Readability, and BeautifulSoup          |
-+-----------------------------------------------------------+
-                            |
-                            v
-+-----------------------------------------------------------+
-| Writer chain                                              |
-| Combines search results and extracted content             |
-| Creates a structured report with sources                  |
-+-----------------------------------------------------------+
-                            |
-                            v
-+-----------------------------------------------------------+
-| Critic chain                                              |
-| Reviews the report and provides a score and feedback      |
-+-----------------------------------------------------------+
-                            |
-                            v
-+-----------------------------------------------------------+
-| Streamlit results                                         |
-| Displays report, critique, and source material            |
-| Provides a Markdown download                              |
-+-----------------------------------------------------------+
+              +-------------------------+
+              | Streamlit UI (app.py)   |
+              +------------+------------+
+                           |
+                           v
+              +-------------------------+
+              | Research pipeline       |
+              | app.py / pipeline.py    |
+              +------------+------------+
+                           |
+                           v
+              +-------------------------+       +-------------------------+
+              | Search Agent            |------>| Tavily web_search tool  |
+              +------------+------------+       +-------------------------+
+                           |
+                           v
+              +-------------------------+       +-------------------------+
+              | Reader Agent            |------>| scrape_url + extractors |
+              +------------+------------+       | HTTP fetch + extractors |
+                           |                     +-------------------------+
+                           v
+              +-------------------------+
+              | Writer Chain            |
+              +------------+------------+
+                           |
+                           v
+              +-------------------------+
+              | Critic Chain            |
+              +------------+------------+
+                           |
+                           v
+              +-------------------------+
+              | Results in Streamlit    |
+              | Report, critique,       |
+              | sources, Markdown export|
+              +-------------------------+
 ```
 
-The search and reader agents and the writer and critic chains are defined in `src/agents/agents.py`. Web search and page extraction are implemented in `src/tools/tools.py`; scraping tries Trafilatura, Readability, and BeautifulSoup. The same sequence can run outside the UI through `src/pipelines/pipeline.py`.
+The search and reader agents and the writer and critic chains are defined in `src/agents/agents.py`. Search and scraping tools are implemented in `src/tools/tools.py`. The Streamlit app displays the final results; the same workflow can also run from `main.py` through `src/pipelines/pipeline.py`.
 
 ## Project structure
 
