@@ -1,4 +1,5 @@
-from src.tools.tools import web_search, scrape_url
+from src.pipelines.pipeline import run_research_pipeline
 
-r = web_search.invoke("latest advancements in AI technology")
-print(r)
+
+topic = "The impact of artificial intelligence on healthcare"
+run_research_pipeline(topic)
